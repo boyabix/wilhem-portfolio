@@ -62,9 +62,9 @@ function showProject(project) {
     let screenshots = "";
     currentImages.forEach((img, index) => {
         screenshots += `
-            <div class="gallery-item">
-                <img src="${img}" alt="${project.title}" onclick="openLightbox(${index})">
-            </div>
+            <button type="button" class="gallery-item" aria-label="Open screenshot ${index + 1}" onclick="openLightbox(${index})">
+                <img src="${img}" alt="${project.title} screenshot ${index + 1}">
+            </button>
         `;
     });
 
@@ -136,15 +136,16 @@ function showProject(project) {
         </div>
 
         <div id="lightbox" class="lightbox">
-            <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
-            <button class="light-prev" onclick="previousImage()">❮</button>
-            <img id="lightboxImage">
-            <button class="light-next" onclick="nextImage()">❯</button>
+            <button type="button" class="close-lightbox" aria-label="Close gallery" onclick="closeLightbox()">&times;</button>
+            <button class="light-prev" aria-label="Previous screenshot" onclick="previousImage()">❮</button>
+            <img id="lightboxImage" alt="Project screenshot">
+            <button class="light-next" aria-label="Next screenshot" onclick="nextImage()">❯</button>
         </div>
     `;
 }
 
 function openLightbox(index) {
+    if (!currentImages.length) return;
     currentIndex = index;
     document.getElementById("lightboxImage").src = currentImages[index];
     document.getElementById("lightbox").style.display = "flex";
@@ -155,13 +156,22 @@ function closeLightbox() {
 }
 
 function nextImage() {
+    if (!currentImages.length) return;
     currentIndex = (currentIndex + 1) % currentImages.length;
     document.getElementById("lightboxImage").src = currentImages[currentIndex];
 }
 
 function previousImage() {
+    if (!currentImages.length) return;
     currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
     document.getElementById("lightboxImage").src = currentImages[currentIndex];
 }
 
+document.addEventListener("keydown", event => {
+    const lightbox = document.getElementById("lightbox");
+    if (!lightbox || lightbox.style.display !== "flex") return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") previousImage();
+    if (event.key === "ArrowRight") nextImage();
+});
 loadProject();
