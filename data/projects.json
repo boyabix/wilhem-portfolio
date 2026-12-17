@@ -1,67 +1,185 @@
 [
-{
-  "id": "record-management-system",
-
-  "title": "Record Management System",
-
-  "category": "Systems",
-
-  "status": "Completed",
-
-  "difficulty": "Advanced",
-
-  "year": "2024",
-
-  "client": "Revolutionary Union (RU)",
-
-  "duration": "6 Months",
-
-  "role": "Full Stack Developer",
-
-  "tech":[
-    "PHP",
-    "MySQL",
-    "HTML",
-    "CSS",
-    "JavaScript"
-  ],
-
-  "description":"A complete web-based Record Management System built for Revolutionary Union (RU) to efficiently manage members, records and organizational operations.",
-
-  "problem":"The organization relied on paper records and spreadsheets, making it difficult to track members, retrieve records quickly and maintain accurate information.",
-
-  "solution":"Designed and developed a secure web application with role-based authentication, centralized record storage, powerful search functionality and a user-friendly dashboard.",
-
-  "outcome":"The system improved record accessibility, reduced paperwork and simplified daily administrative tasks.",
-
-  "features":[
-    "Secure Login",
-    "Role Management",
-    "CRUD Operations",
-    "Member Management",
-    "Search Records",
-    "Dashboard",
-    "Responsive Design",
-    "Data Validation"
-  ],
-
-  "learning":[
-    "PHP Sessions",
-    "Database Relationships",
-    "CRUD Design",
-    "Authentication",
-    "System Architecture",
-    "Responsive UI"
-  ],
-
-  "github":"",
-
-  "demo":"",
-
-  "images":[
-    "images/projects/record-system/1.png",
-    "images/projects/record-system/2.png",
-    "images/projects/record-system/3.png"
-  ]
-}
+  {
+    "id": "record-management-system",
+    "title": "Record Management System",
+    "category": "Systems",
+    "status": "Completed",
+    "difficulty": "Advanced",
+    "year": "Project-based",
+    "client": "Revolutionary Union (RU)",
+    "duration": "Project-based",
+    "role": "System Developer",
+    "tech": [
+      "PHP",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "A complete web-based Record Management System built for Revolutionary Union (RU) to efficiently manage members, records and organizational operations.",
+    "problem": "The organization relied on paper records and spreadsheets, making it difficult to track members, retrieve records quickly and maintain accurate information.",
+    "solution": "Designed and developed a secure web application with role-based authentication, centralized record storage, powerful search functionality and a user-friendly dashboard.",
+    "outcome": "A functional web application for managing organisational records, with centralised storage, search, access control and record updates.",
+    "features": [
+      "Secure Login",
+      "Role Management",
+      "CRUD Operations",
+      "Member Management",
+      "Search Records",
+      "Dashboard",
+      "Responsive Design",
+      "Data Validation"
+    ],
+    "learning": [
+      "PHP Sessions",
+      "Database Relationships",
+      "CRUD Design",
+      "Authentication",
+      "System Architecture",
+      "Responsive UI"
+    ],
+    "github": "",
+    "demo": "",
+    "images": [
+      "images/projects/record-system/1.png",
+      "images/projects/record-system/2.png",
+      "images/projects/record-system/3.png"
+    ]
+  },
+  {
+    "id": "hospital-management-system",
+    "title": "Hospital Management System",
+    "category": "Systems",
+    "status": "Team project",
+    "year": "Academic project",
+    "client": "Programming competition",
+    "duration": "Team project",
+    "role": "Collaborative developer",
+    "tech": [
+      "PHP",
+      "MySQL",
+      "HTML",
+      "Bootstrap"
+    ],
+    "description": "A team-built system designed to manage healthcare workflows and role-based access for patients and healthcare personnel.",
+    "problem": "Managing patient information, appointments and different staff responsibilities requires a structured information system.",
+    "solution": "Collaborated on a PHP/MySQL application with authentication, role-based dashboards and healthcare workflow modules.",
+    "outcome": "Developed and tested core application modules in a collaborative development environment.",
+    "features": [
+      "Role-based access",
+      "Patient registration",
+      "Appointments",
+      "Staff dashboards"
+    ],
+    "learning": [
+      "Team development",
+      "Session-based authentication",
+      "Database design",
+      "Functional testing"
+    ],
+    "images": [],
+    "icon": "fa-hospital"
+  },
+  {
+    "id": "student-project-management-system",
+    "title": "Project Management System",
+    "category": "Systems",
+    "status": "Completed academic project",
+    "year": "2026",
+    "client": "Academic project",
+    "duration": "Coursework",
+    "role": "Developer",
+    "tech": [
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "description": "A web-based academic system that connects students and supervisors and streamlines project submission and progress tracking.",
+    "problem": "Student project assignments, submissions and supervision need an organised way to be tracked.",
+    "solution": "Developed role-based workflows for administrators, supervisors and students using PHP and MySQL.",
+    "outcome": "Implemented core workflows for managing users, assigning supervisors and submitting student projects.",
+    "features": [
+      "Role-based login",
+      "Student and supervisor assignment",
+      "Project submissions",
+      "Progress tracking"
+    ],
+    "learning": [
+      "Database relationships",
+      "Access control",
+      "Form handling",
+      "Workflow design"
+    ],
+    "images": [],
+    "icon": "fa-list-check"
+  },
+  {
+    "id": "taskhub",
+    "title": "TaskHub",
+    "category": "Mobile Applications",
+    "status": "In development",
+    "year": "Personal project",
+    "client": "Self-directed learning",
+    "duration": "Ongoing",
+    "role": "Mobile app developer",
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Firebase"
+    ],
+    "description": "An on-demand services app concept connecting people who need assistance with available task providers.",
+    "problem": "Finding and coordinating local service providers can be difficult without a common platform.",
+    "solution": "Exploring cross-platform mobile development with Flutter and Firebase, with planned task listings and user workflows.",
+    "outcome": "Established and tested the Flutter development environment and built an initial app successfully. Marketplace features remain in development.",
+    "features": [
+      "Flutter application foundation",
+      "Task marketplace concept",
+      "Planned user and task workflows"
+    ],
+    "learning": [
+      "Flutter and Dart",
+      "Firebase integration fundamentals",
+      "Android emulator and build tooling"
+    ],
+    "images": [],
+    "icon": "fa-mobile-screen"
+  },
+  {
+    "id": "personal-portfolio",
+    "title": "Personal Portfolio Website",
+    "category": "Web Development",
+    "status": "Live",
+    "year": "2026",
+    "client": "Personal project",
+    "duration": "Ongoing",
+    "role": "Developer",
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GitHub",
+      "Netlify"
+    ],
+    "description": "A responsive personal website showcasing my skills, education, professional experience and development projects.",
+    "problem": "A central place is needed to present professional experience and project work to recruiters.",
+    "solution": "Built a static website with responsive layouts, animated elements and data-driven project details.",
+    "outcome": "Published a personal portfolio with project case studies and a downloadable CV.",
+    "features": [
+      "Responsive layout",
+      "JSON-driven project catalogue",
+      "Project details",
+      "Downloadable CV"
+    ],
+    "learning": [
+      "Responsive CSS",
+      "DOM manipulation",
+      "Version control",
+      "Static site deployment"
+    ],
+    "images": [],
+    "icon": "fa-code",
+    "github": "https://github.com/boyabix/wilhem-portfolio",
+    "demo": "https://wilhemndakolute.netlify.app/"
+  }
 ]

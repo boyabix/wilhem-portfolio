@@ -22,7 +22,7 @@ async function loadProjects() {
                 <div class="project-card">
                     <div class="project-content">
                         <h3>Projects could not be loaded</h3>
-                        <p>${error.message}</p>
+                        <p>Please refresh or try again later.</p>
                     </div>
                 </div>
             `;
@@ -52,7 +52,7 @@ function displayProjects(projects) {
 
         card.innerHTML = `
             <div class="project-image">
-                <img src="${project.images[0]}" alt="${project.title}">
+                ${project.images?.length ? `<img src="${project.images[0]}" alt="${project.title}" loading="lazy">` : `<div class="project-placeholder" aria-hidden="true"><i class="fas ${project.icon || "fa-code"}"></i></div>`}
             </div>
 
             <div class="project-content">

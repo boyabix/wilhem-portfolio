@@ -1,14 +1,16 @@
 const words=[
 
+"ICT Professional",
+
 "Software Developer",
 
 "IT Support Specialist",
 
-"Computer Technician",
+"System Testing & ICT Support",
 
 "System Developer",
 
-"Database Developer",
+"Data & Information Systems",
 
 "Problem Solver"
 

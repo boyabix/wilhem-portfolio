@@ -1,128 +1,36 @@
-/*==========================
-    NAVBAR SCROLL
-===========================*/
-
 const navbar = document.querySelector(".navbar");
-
-window.addEventListener("scroll", () => {
-
-    if(window.scrollY > 60){
-
-        navbar.style.background="rgba(10,15,30,.85)";
-        navbar.style.backdropFilter="blur(25px)";
-        navbar.style.boxShadow="0 10px 35px rgba(0,0,0,.35)";
-
-    }else{
-
-        navbar.style.background="rgba(255,255,255,.05)";
-        navbar.style.boxShadow="none";
-
+const navToggle = document.querySelector(".nav-toggle");
+const navList = document.getElementById("main-nav");
+function closeNav() {
+    navToggle?.setAttribute("aria-expanded", "false");
+    navbar?.classList.remove("nav-open");
+}
+navToggle?.addEventListener("click", () => {
+    const opened = navbar.classList.toggle("nav-open");
+    navToggle.setAttribute("aria-expanded", String(opened));
+});
+navList?.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeNav(); });
+const reveals = document.querySelectorAll(".reveal");
+function reveal() {
+    reveals.forEach(item => {
+        if (item.getBoundingClientRect().top < window.innerHeight - 60) item.classList.add("active");
+    });
+}
+const topBtn = document.getElementById("backToTop");
+const progress = document.getElementById("progress-bar");
+function onScroll() {
+    if (navbar) {
+        navbar.style.background = window.scrollY > 60 ? "rgba(10,15,30,.85)" : "rgba(255,255,255,.05)";
+        navbar.style.boxShadow = window.scrollY > 60 ? "0 10px 35px rgba(0,0,0,.35)" : "none";
     }
-
-});
-
-
-/*==========================
-    SMOOTH SCROLL
-===========================*/
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-
-    anchor.addEventListener("click",function(e){
-
-        e.preventDefault();
-
-        const target=document.querySelector(this.getAttribute("href"));
-
-        if(target){
-
-            target.scrollIntoView({
-
-                behavior:"smooth"
-
-            });
-
-        }
-
-    });
-
-});
-
-
-/*==========================
-    SCROLL REVEAL
-===========================*/
-
-const reveals=document.querySelectorAll(".reveal");
-
-function reveal(){
-
-    reveals.forEach(item=>{
-
-        const windowHeight=window.innerHeight;
-
-        const revealTop=item.getBoundingClientRect().top;
-
-        const revealPoint=120;
-
-        if(revealTop<windowHeight-revealPoint){
-
-            item.classList.add("active");
-
-        }
-
-    });
-
+    if (topBtn) topBtn.style.display = window.scrollY > 500 ? "flex" : "none";
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (progress) progress.style.width = (height > 0 ? window.scrollY / height * 100 : 0) + "%";
+    reveal();
 }
-
-window.addEventListener("scroll",reveal);
-
-
-/*==========================
- BACK TO TOP
-===========================*/
-
-const topBtn=document.getElementById("backToTop");
-
-window.addEventListener("scroll",()=>{
-
-if(window.scrollY>500){
-
-topBtn.style.display="flex";
-
-}else{
-
-topBtn.style.display="none";
-
-}
-
-});
-
-topBtn.onclick=()=>{
-
-window.scrollTo({
-
-top:0,
-
-behavior:"smooth"
-
-});
-
-};
-
-
-/*==========================
- SCROLL PROGRESS
-===========================*/
-
-window.addEventListener("scroll",()=>{
-
-const scrollTop=document.documentElement.scrollTop;
-
-const height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
-
-const percent=(scrollTop/height)*100;
-
-document.getElementById("progress-bar").style.width=percent+"%";
-
-});
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+window.addEventListener("load", onScroll);
+topBtn?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+onScroll();

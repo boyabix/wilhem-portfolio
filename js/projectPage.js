@@ -20,7 +20,7 @@ async function loadProject() {
             document.getElementById("project-details").innerHTML = `
                 <div class="project-box">
                     <h2>Project not found</h2>
-                    <p>No project exists with id: <strong>${projectId}</strong></p>
+                    <p>This project could not be found. Please return to the portfolio.</p>
                 </div>
             `;
             return;
@@ -34,7 +34,7 @@ async function loadProject() {
         document.getElementById("project-details").innerHTML = `
             <div class="project-box">
                 <h2>Error loading project</h2>
-                <p>${error.message}</p>
+                <p>Please refresh or try again later.</p>
             </div>
         `;
     }
@@ -69,8 +69,8 @@ function showProject(project) {
     });
 
     document.getElementById("project-details").innerHTML = `
-        <div class="project-banner">
-            <img src="${currentImages[0]}" alt="${project.title}">
+        <div class="project-banner ${currentImages.length ? "" : "project-banner-text"}">
+            ${currentImages.length ? `<img src="${currentImages[0]}" alt="${project.title}">` : ""}
             <div class="banner-overlay">
                 <span class="status-badge">${project.status}</span>
                 <h1>${project.title}</h1>
@@ -117,11 +117,7 @@ function showProject(project) {
             </div>
         </div>
 
-        <h2 class="gallery-title">Project Gallery</h2>
-
-        <div class="gallery">
-            ${screenshots}
-        </div>
+        ${currentImages.length ? `<h2 class="gallery-title">Project Gallery</h2><div class="gallery">${screenshots}</div>` : ""}
 
         <div class="project-grid">
             <div class="project-box">
@@ -135,8 +131,8 @@ function showProject(project) {
         </div>
 
         <div class="project-actions">
-            ${project.github ? `<a href="${project.github}" target="_blank" class="btn">GitHub</a>` : ""}
-            ${project.demo ? `<a href="${project.demo}" target="_blank" class="btn-outline">Live Demo</a>` : ""}
+            ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>` : ""}
+            ${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener noreferrer" class="btn-outline">Live Demo</a>` : ""}
         </div>
 
         <div id="lightbox" class="lightbox">
